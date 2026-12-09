@@ -1,0 +1,311 @@
+import type { QuestionItem } from '../types/domain.js';
+
+type RawQ = {
+  concept: string;
+  prompt: string;
+  options: [string, string, string, string];
+  correctOptionIndex: number;
+  explanation: string;
+};
+
+const quizPhysicsRaw: RawQ[] = [
+  {
+    concept: 'Laws of Motion',
+    prompt: 'A body of mass 4 kg is accelerated at 3 m/s². What is the net force acting on it?',
+    options: ['0.75 N', '7 N', '12 N', '16 N'],
+    correctOptionIndex: 2,
+    explanation: 'By Newton’s second law, F = m × a = 4 kg × 3 m/s² = 12 N.',
+  },
+  {
+    concept: 'Optics & Mirrors',
+    prompt: 'Which mirror always forms a virtual, erect, and diminished image regardless of object position?',
+    options: ['Concave mirror', 'Convex mirror', 'Plane mirror', 'Parabolic concave mirror'],
+    correctOptionIndex: 1,
+    explanation: 'A convex mirror diverges incoming light rays and always produces a virtual, erect, and diminished image.',
+  },
+  {
+    concept: 'Electricity',
+    prompt: 'A 10 Ω resistor carries a current of 2 A. What is the potential difference across it?',
+    options: ['5 V', '8 V', '12 V', '20 V'],
+    correctOptionIndex: 3,
+    explanation: 'By Ohm’s Law, V = I × R = 2 A × 10 Ω = 20 V.',
+  },
+  {
+    concept: 'Electricity',
+    prompt: 'What is the SI unit of electrical power?',
+    options: ['Joule', 'Coulomb', 'Watt', 'Ohm'],
+    correctOptionIndex: 2,
+    explanation: 'Electrical power is the rate of electrical energy transfer and is measured in Watts (J/s).',
+  },
+  {
+    concept: 'Refraction of Light',
+    prompt: 'When a ray of light travels from air into glass obliquely, how does it bend?',
+    options: ['Away from the normal', 'Towards the normal', 'Along the boundary', 'It does not bend'],
+    correctOptionIndex: 1,
+    explanation: 'Glass is optically denser than air, so light slows down and bends towards the normal.',
+  },
+  {
+    concept: 'Magnetism',
+    prompt: 'Which rule determines the direction of magnetic force on a current-carrying conductor in a magnetic field?',
+    options: ['Fleming’s Left-Hand Rule', 'Fleming’s Right-Hand Rule', 'Snell’s Law', 'Pascal’s Law'],
+    correctOptionIndex: 0,
+    explanation: 'Fleming’s Left-Hand Rule relates field, current, and force on a current-carrying conductor (motor principle).',
+  },
+  {
+    concept: 'Work & Energy',
+    prompt: 'A 2 kg object is lifted vertically by 5 m (g = 10 m/s²). How much gravitational potential energy does it gain?',
+    options: ['10 J', '50 J', '100 J', '200 J'],
+    correctOptionIndex: 2,
+    explanation: 'Potential energy PE = m × g × h = 2 × 10 × 5 = 100 J.',
+  },
+  {
+    concept: 'Sound Waves',
+    prompt: 'Which property of a sound wave determines its pitch?',
+    options: ['Amplitude', 'Frequency', 'Speed', 'Intensity'],
+    correctOptionIndex: 1,
+    explanation: 'Pitch corresponds directly to the frequency of vibration; higher frequency produces a higher pitch.',
+  },
+  {
+    concept: 'Optics & Lenses',
+    prompt: 'A convex lens has a focal length of +0.5 m. What is its optical power?',
+    options: ['+0.5 D', '+1.0 D', '+2.0 D', '-2.0 D'],
+    correctOptionIndex: 2,
+    explanation: 'Lens power P = 1 / f(in meters) = 1 / 0.5 = +2.0 dioptres (D).',
+  },
+  {
+    concept: 'Electricity',
+    prompt: 'Two resistors of 6 Ω and 3 Ω are connected in parallel. What is their equivalent resistance?',
+    options: ['2 Ω', '4.5 Ω', '9 Ω', '18 Ω'],
+    correctOptionIndex: 0,
+    explanation: '1/R_eq = 1/6 + 1/3 = 3/6 = 1/2, so R_eq = 2 Ω.',
+  },
+  {
+    concept: 'Kinematics',
+    prompt: 'A car starts from rest and reaches 20 m/s in 4 seconds with uniform acceleration. What is its acceleration?',
+    options: ['4 m/s²', '5 m/s²', '16 m/s²', '80 m/s²'],
+    correctOptionIndex: 1,
+    explanation: 'a = (v - u) / t = (20 - 0) / 4 = 5 m/s².',
+  },
+  {
+    concept: 'Human Eye & Dispersion',
+    prompt: 'Which defect of vision is corrected using a concave lens?',
+    options: ['Hypermetropia', 'Myopia', 'Astigmatism', 'Cataract'],
+    correctOptionIndex: 1,
+    explanation: 'Myopia (nearsightedness) causes distant rays to focus in front of the retina and is corrected with a diverging concave lens.',
+  },
+  {
+    concept: 'Human Eye & Dispersion',
+    prompt: 'Which color of visible light deviates the least when passing through a glass prism?',
+    options: ['Violet', 'Blue', 'Green', 'Red'],
+    correctOptionIndex: 3,
+    explanation: 'Red light has the longest wavelength in the visible spectrum and travels fastest in glass, so it deviates the least.',
+  },
+  {
+    concept: 'Magnetism',
+    prompt: 'Inside a long current-carrying solenoid, the magnetic field lines are:',
+    options: ['Circular and diverging', 'Parallel straight lines', 'Zero everywhere', 'Perpendicular to the axis'],
+    correctOptionIndex: 1,
+    explanation: 'Inside a solenoid, the magnetic field is nearly uniform, represented by parallel, equally spaced straight lines.',
+  },
+  {
+    concept: 'Gravitation',
+    prompt: 'If the mass of a planet stays the same and its radius is halved, how does surface gravity g change?',
+    options: ['Becomes 2 times', 'Becomes 4 times', 'Becomes half', 'Becomes one-fourth'],
+    correctOptionIndex: 1,
+    explanation: 'Since g = GM / R², halving R makes g increase by (1 / (1/2)²) = 4 times.',
+  },
+  {
+    concept: 'Heat & Thermodynamics',
+    prompt: 'Why is water commonly used as a coolant in car radiators?',
+    options: ['It has a low boiling point', 'It has a high specific heat capacity', 'It is denser than metals', 'It has zero thermal conductivity'],
+    correctOptionIndex: 1,
+    explanation: 'Water has a very high specific heat capacity, enabling it to absorb large amounts of heat with a small temperature rise.',
+  },
+  {
+    concept: 'Electricity',
+    prompt: 'An electric heater rated 1000 W operates for 2 hours. How many kWh of electrical energy does it consume?',
+    options: ['0.5 kWh', '2 kWh', '500 kWh', '2000 kWh'],
+    correctOptionIndex: 1,
+    explanation: 'Energy = Power (kW) × time (h) = 1 kW × 2 h = 2 kWh.',
+  },
+  {
+    concept: 'Laws of Motion',
+    prompt: 'What is the momentum of a 5 kg ball moving with a velocity of 6 m/s?',
+    options: ['1.2 kg·m/s', '11 kg·m/s', '30 kg·m/s', '180 kg·m/s'],
+    correctOptionIndex: 2,
+    explanation: 'Linear momentum p = m × v = 5 kg × 6 m/s = 30 kg·m/s.',
+  },
+  {
+    concept: 'Optics & Mirrors',
+    prompt: 'For a concave mirror, where should an object be placed to obtain a real, inverted image of the exact same size?',
+    options: ['At the principal focus F', 'Between F and pole P', 'At the center of curvature C', 'Beyond C'],
+    correctOptionIndex: 2,
+    explanation: 'Placing an object at the center of curvature C produces a real, inverted image of the same size at C.',
+  },
+  {
+    concept: 'Sound Waves',
+    prompt: 'What is the audible frequency range for an average healthy human ear?',
+    options: ['2 Hz to 2,000 Hz', '20 Hz to 20,000 Hz', '200 Hz to 200,000 Hz', '1 Hz to 100 Hz'],
+    correctOptionIndex: 1,
+    explanation: 'Humans can typically hear sound frequencies between 20 Hz and 20,000 Hz (20 kHz).',
+  },
+];
+
+const practicePhysicsRaw: RawQ[] = [
+  {
+    concept: 'Kinematics',
+    prompt: 'An object moves at a constant speed of 15 m/s. How far does it travel in 12 seconds?',
+    options: ['120 m', '150 m', '180 m', '210 m'],
+    correctOptionIndex: 2,
+    explanation: 'Distance = speed × time = 15 m/s × 12 s = 180 m.',
+  },
+  {
+    concept: 'Laws of Motion',
+    prompt: 'A passenger leans forward when a moving bus suddenly stops. Which law explains this?',
+    options: ['Newton’s First Law (Inertia)', 'Newton’s Third Law', 'Law of Gravitation', 'Ohm’s Law'],
+    correctOptionIndex: 0,
+    explanation: 'Due to inertia of motion, the passenger’s upper body tends to keep moving forward when the bus stops.',
+  },
+  {
+    concept: 'Electricity',
+    prompt: 'Which instrument is connected in series in a circuit to measure electric current?',
+    options: ['Voltmeter', 'Ammeter', 'Galvanometer in parallel', 'Rheostat'],
+    correctOptionIndex: 1,
+    explanation: 'An ammeter has very low resistance and is connected in series to measure current flowing through a branch.',
+  },
+  {
+    concept: 'Electricity',
+    prompt: 'How much charge passes through a wire in 5 seconds if the steady current is 3 A?',
+    options: ['0.6 C', '8 C', '15 C', '45 C'],
+    correctOptionIndex: 2,
+    explanation: 'Charge Q = I × t = 3 A × 5 s = 15 Coulombs.',
+  },
+  {
+    concept: 'Optics & Mirrors',
+    prompt: 'If the radius of curvature of a spherical mirror is 24 cm, what is its focal length?',
+    options: ['6 cm', '12 cm', '24 cm', '48 cm'],
+    correctOptionIndex: 1,
+    explanation: 'For spherical mirrors of small aperture, f = R / 2 = 24 cm / 2 = 12 cm.',
+  },
+  {
+    concept: 'Refraction of Light',
+    prompt: 'If the speed of light in vacuum is 3×10⁸ m/s and refractive index of water is 1.33, light in water travels:',
+    options: ['Faster than in vacuum', 'At the same speed', 'Slower than in vacuum', 'At zero speed'],
+    correctOptionIndex: 2,
+    explanation: 'Since v = c / n and n > 1, light travels slower in water than in vacuum.',
+  },
+  {
+    concept: 'Work & Energy',
+    prompt: 'Calculate the kinetic energy of a 4 kg object moving at 5 m/s.',
+    options: ['10 J', '20 J', '50 J', '100 J'],
+    correctOptionIndex: 2,
+    explanation: 'KE = ½ m v² = ½ × 4 × 5² = 2 × 25 = 50 J.',
+  },
+  {
+    concept: 'Magnetism',
+    prompt: 'What safety device melts to break a circuit when current exceeds a safe limit?',
+    options: ['Transformer', 'Electric fuse', 'Commutator', 'Capacitor'],
+    correctOptionIndex: 1,
+    explanation: 'An electric fuse uses a low-melting-point wire that melts via Joule heating during overcurrent.',
+  },
+  {
+    concept: 'Gravitation',
+    prompt: 'What is the weight of a 10 kg mass on Earth where g = 9.8 m/s²?',
+    options: ['9.8 N', '19.6 N', '98 N', '980 N'],
+    correctOptionIndex: 2,
+    explanation: 'Weight W = m × g = 10 kg × 9.8 m/s² = 98 N.',
+  },
+  {
+    concept: 'Sound Waves',
+    prompt: 'A sound wave has a frequency of 500 Hz and a wavelength of 0.68 m. What is its speed?',
+    options: ['170 m/s', '340 m/s', '680 m/s', '735 m/s'],
+    correctOptionIndex: 1,
+    explanation: 'Wave speed v = f × λ = 500 × 0.68 = 340 m/s.',
+  },
+  {
+    concept: 'Electricity',
+    prompt: 'Three resistors of 2 Ω, 3 Ω, and 5 Ω are connected in series. What is the total resistance?',
+    options: ['1 Ω', '5 Ω', '10 Ω', '30 Ω'],
+    correctOptionIndex: 2,
+    explanation: 'In series, total resistance is the sum: R_total = 2 + 3 + 5 = 10 Ω.',
+  },
+  {
+    concept: 'Optics & Lenses',
+    prompt: 'Which lens is thicker at the center and thinner at the edges?',
+    options: ['Concave lens', 'Convex lens', 'Plano-concave lens', 'Cylindrical diverging lens'],
+    correctOptionIndex: 1,
+    explanation: 'A convex (converging) lens is thicker at the center than at its edges.',
+  },
+  {
+    concept: 'Human Eye & Dispersion',
+    prompt: 'Why does the clear daytime sky appear blue?',
+    options: ['Absorption of red light by oceans', 'Reflection from clouds', 'Scattering of shorter blue wavelengths by air molecules', 'Dispersion by raindrops'],
+    correctOptionIndex: 2,
+    explanation: 'Rayleigh scattering scatters shorter-wavelength blue light much more strongly than red light.',
+  },
+  {
+    concept: 'Work & Energy',
+    prompt: 'A machine does 600 J of work in 20 seconds. What is its power output?',
+    options: ['12 W', '30 W', '60 W', '12,000 W'],
+    correctOptionIndex: 1,
+    explanation: 'Power P = Work / time = 600 J / 20 s = 30 W.',
+  },
+  {
+    concept: 'Magnetism',
+    prompt: 'Electromagnetic induction is the phenomenon of:',
+    options: ['Heating a resistor with current', 'Producing induced current by changing magnetic flux', 'Attracting iron with a permanent magnet', 'Charging a battery via electrolysis'],
+    correctOptionIndex: 1,
+    explanation: 'Faraday’s law states that a changing magnetic field through a coil induces an electromotive force (current).',
+  },
+  {
+    concept: 'Pressure & Fluids',
+    prompt: 'Why do wide straps on a school backpack feel more comfortable than thin straps?',
+    options: ['They decrease the bag’s mass', 'They increase surface area and reduce pressure', 'They eliminate gravity', 'They increase friction'],
+    correctOptionIndex: 1,
+    explanation: 'Pressure P = Force / Area; increasing contact area reduces pressure on the shoulders.',
+  },
+  {
+    concept: 'Heat & Thermodynamics',
+    prompt: 'Which mode of heat transfer does NOT require a material medium?',
+    options: ['Conduction', 'Convection', 'Radiation', 'Evaporation'],
+    correctOptionIndex: 2,
+    explanation: 'Thermal radiation travels as electromagnetic waves and can pass through a vacuum.',
+  },
+  {
+    concept: 'Electricity',
+    prompt: 'If the length of a uniform metallic wire is doubled while area stays constant, its resistance:',
+    options: ['Halves', 'Doubles', 'Becomes four times', 'Remains unchanged'],
+    correctOptionIndex: 1,
+    explanation: 'Resistance R = ρL / A is directly proportional to length L, so doubling L doubles R.',
+  },
+  {
+    concept: 'Laws of Motion',
+    prompt: 'A rocket moves upward by expelling exhaust gases downward. This illustrates:',
+    options: ['Newton’s Third Law of Motion', 'Archimedes’ Principle', 'Boyle’s Law', 'Hooke’s Law'],
+    correctOptionIndex: 0,
+    explanation: 'Action (gases pushed downward) produces an equal and opposite reaction (thrust pushing rocket upward).',
+  },
+  {
+    concept: 'Kinematics',
+    prompt: 'What does the slope of a velocity–time graph represent?',
+    options: ['Displacement', 'Distance', 'Acceleration', 'Momentum'],
+    correctOptionIndex: 2,
+    explanation: 'The slope Δv / Δt on a velocity–time graph equals acceleration.',
+  },
+];
+
+export const physicsQuizQuestions: QuestionItem[] = quizPhysicsRaw.map((q, idx) => ({
+  id: `phys-quiz-${idx + 1}`,
+  assessmentId: 'quiz-physics',
+  subject: 'Physics',
+  ...q,
+  orderIndex: idx + 1,
+}));
+
+export const physicsPracticeQuestions: QuestionItem[] = practicePhysicsRaw.map((q, idx) => ({
+  id: `phys-practice-${idx + 1}`,
+  assessmentId: 'practice-physics',
+  subject: 'Physics',
+  ...q,
+  orderIndex: idx + 1,
+}));

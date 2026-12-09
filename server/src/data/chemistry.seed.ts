@@ -1,0 +1,311 @@
+import type { QuestionItem } from '../types/domain.js';
+
+type RawQ = {
+  concept: string;
+  prompt: string;
+  options: [string, string, string, string];
+  correctOptionIndex: number;
+  explanation: string;
+};
+
+const quizChemistryRaw: RawQ[] = [
+  {
+    concept: 'Chemical Equations',
+    prompt: 'In the balanced equation a Fe + b H₂O → Fe₃O₄ + c H₂, what are the values of a, b, and c?',
+    options: ['a=2, b=3, c=3', 'a=3, b=4, c=4', 'a=3, b=2, c=2', 'a=1, b=4, c=2'],
+    correctOptionIndex: 1,
+    explanation: 'Balancing atoms gives 3 Fe + 4 H₂O → Fe₃O₄ + 4 H₂.',
+  },
+  {
+    concept: 'Acids, Bases & Salts',
+    prompt: 'Which pH value represents a strongly basic (alkaline) aqueous solution at 25 °C?',
+    options: ['pH 2', 'pH 6', 'pH 7', 'pH 13'],
+    correctOptionIndex: 3,
+    explanation: 'Values above 7 are basic; pH 13 indicates a high hydroxide ion concentration (strong base).',
+  },
+  {
+    concept: 'Metals & Non-Metals',
+    prompt: 'Which metal is liquid at room temperature (around 25 °C)?',
+    options: ['Sodium', 'Mercury', 'Gallium', 'Magnesium'],
+    correctOptionIndex: 1,
+    explanation: 'Mercury is the only metallic element that is liquid at standard room temperature.',
+  },
+  {
+    concept: 'Carbon Compounds',
+    prompt: 'What is the general formula of saturated hydrocarbons (alkanes)?',
+    options: ['CₙH₂ₙ', 'CₙH₂ₙ₊₂', 'CₙH₂ₙ₋₂', 'CₙHₙ'],
+    correctOptionIndex: 1,
+    explanation: 'Alkanes are open-chain saturated hydrocarbons following the general formula CₙH₂ₙ₊₂.',
+  },
+  {
+    concept: 'Chemical Reactions',
+    prompt: 'When calcium oxide reacts vigorously with water to form slaked lime and heat, the reaction is:',
+    options: ['Endothermic decomposition', 'Exothermic combination', 'Double displacement', 'Photolytic'],
+    correctOptionIndex: 1,
+    explanation: 'CaO + H₂O → Ca(OH)₂ + heat combines two reactants into one product while releasing heat.',
+  },
+  {
+    concept: 'Periodic Classification',
+    prompt: 'Elements in the same vertical group of the modern periodic table share the same number of:',
+    options: ['Electron shells', 'Neutrons', 'Valence electrons', 'Atomic mass units'],
+    correctOptionIndex: 2,
+    explanation: 'Group members have identical outer-shell (valence) electron configurations, giving similar chemical properties.',
+  },
+  {
+    concept: 'Acids, Bases & Salts',
+    prompt: 'What gas is typically evolved when dilute hydrochloric acid reacts with zinc granules?',
+    options: ['Oxygen', 'Carbon dioxide', 'Hydrogen', 'Chlorine'],
+    correctOptionIndex: 2,
+    explanation: 'Zn + 2 HCl → ZnCl₂ + H₂↑; active metals displace hydrogen gas from dilute acids.',
+  },
+  {
+    concept: 'Atomic Structure',
+    prompt: 'An atom has 11 protons and 12 neutrons. What is its mass number?',
+    options: ['11', '12', '23', '1'],
+    correctOptionIndex: 2,
+    explanation: 'Mass number A = protons + neutrons = 11 + 12 = 23.',
+  },
+  {
+    concept: 'Carbon Compounds',
+    prompt: 'Which functional group is present in ethanol (CH₃CH₂OH)?',
+    options: ['Aldehyde (-CHO)', 'Alcohol (-OH)', 'Ketone (>C=O)', 'Carboxylic acid (-COOH)'],
+    correctOptionIndex: 1,
+    explanation: 'Ethanol contains the hydroxyl (-OH) functional group characteristic of alcohols.',
+  },
+  {
+    concept: 'Metals & Non-Metals',
+    prompt: 'Which process coats iron with a protective layer of zinc to prevent rusting?',
+    options: ['Roasting', 'Galvanization', 'Calcination', 'Electrolytic refining'],
+    correctOptionIndex: 1,
+    explanation: 'Galvanization applies a zinc coating that acts as both a barrier and sacrificial anode for iron.',
+  },
+  {
+    concept: 'Chemical Reactions',
+    prompt: 'In the reaction CuO + H₂ → Cu + H₂O, which substance is reduced?',
+    options: ['H₂', 'CuO', 'H₂O', 'None of them'],
+    correctOptionIndex: 1,
+    explanation: 'Copper(II) oxide (CuO) loses oxygen to become Cu, so CuO is reduced.',
+  },
+  {
+    concept: 'Acids, Bases & Salts',
+    prompt: 'What is the common chemical name of baking soda (NaHCO₃)?',
+    options: ['Sodium carbonate', 'Sodium hydrogen carbonate', 'Calcium oxychloride', 'Sodium hydroxide'],
+    correctOptionIndex: 1,
+    explanation: 'NaHCO₃ is sodium hydrogen carbonate (also called sodium bicarbonate).',
+  },
+  {
+    concept: 'Carbon Compounds',
+    prompt: 'Why does carbon form a vast number of compounds?',
+    options: ['Low melting point and radioactivity', 'Catenation and tetravalency', 'High metallic character', 'Inability to form covalent bonds'],
+    correctOptionIndex: 1,
+    explanation: 'Carbon’s ability to bond with itself (catenation) and its valency of 4 allow huge structural diversity.',
+  },
+  {
+    concept: 'Periodic Classification',
+    prompt: 'Across a period from left to right in the periodic table, atomic radius generally:',
+    options: ['Increases', 'Decreases', 'Remains constant', 'Doubles every step'],
+    correctOptionIndex: 1,
+    explanation: 'Increasing nuclear charge pulls valence electrons closer within the same shell, reducing atomic radius.',
+  },
+  {
+    concept: 'Stoichiometry',
+    prompt: 'What is the molar mass of water (H₂O), given H = 1 g/mol and O = 16 g/mol?',
+    options: ['10 g/mol', '17 g/mol', '18 g/mol', '34 g/mol'],
+    correctOptionIndex: 2,
+    explanation: 'Molar mass of H₂O = (2 × 1) + 16 = 18 g/mol.',
+  },
+  {
+    concept: 'Metals & Non-Metals',
+    prompt: 'Which non-metal is a good conductor of electricity in its graphite allotrope?',
+    options: ['Sulfur', 'Phosphorus', 'Carbon', 'Iodine'],
+    correctOptionIndex: 2,
+    explanation: 'Graphite (an allotrope of carbon) has delocalized electrons between layers that conduct electricity.',
+  },
+  {
+    concept: 'Chemical Bonding',
+    prompt: 'What type of bond is formed by the complete transfer of electrons from sodium to chlorine in NaCl?',
+    options: ['Covalent bond', 'Ionic bond', 'Hydrogen bond', 'Metallic bond'],
+    correctOptionIndex: 1,
+    explanation: 'Na transfers one electron to Cl, forming oppositely charged Na⁺ and Cl⁻ ions held by an ionic bond.',
+  },
+  {
+    concept: 'Acids, Bases & Salts',
+    prompt: 'Which indicator turns pink in a basic solution and remains colorless in an acidic solution?',
+    options: ['Methyl orange', 'Phenolphthalein', 'Blue litmus', 'Turmeric paper turning green'],
+    correctOptionIndex: 1,
+    explanation: 'Phenolphthalein is colorless in acidic/neutral media and turns pink in basic solutions.',
+  },
+  {
+    concept: 'Chemical Reactions',
+    prompt: 'Silver chloride turns grey in sunlight because it undergoes:',
+    options: ['Combination reaction', 'Thermal decomposition', 'Photochemical decomposition', 'Neutralization'],
+    correctOptionIndex: 2,
+    explanation: 'Light energy decomposes white AgCl into grey metallic silver and chlorine gas (2 AgCl → 2 Ag + Cl₂).',
+  },
+  {
+    concept: 'Environmental Chemistry',
+    prompt: 'Which gas is the primary contributor to acid rain when released from burning sulfur-rich fossil fuels?',
+    options: ['Methane', 'Sulfur dioxide', 'Nitrogen gas', 'Argon'],
+    correctOptionIndex: 1,
+    explanation: 'Sulfur dioxide (SO₂) oxidizes and dissolves in atmospheric moisture to form sulfurous/sulfuric acid.',
+  },
+];
+
+const practiceChemistryRaw: RawQ[] = [
+  {
+    concept: 'Chemical Equations',
+    prompt: 'Which observation confirms a chemical change has taken place?',
+    options: ['Melting of ice', 'Dissolving sugar in water', 'Formation of an insoluble precipitate with color change', 'Cutting paper into strips'],
+    correctOptionIndex: 2,
+    explanation: 'Precipitate formation and permanent color change indicate new chemical substances were formed.',
+  },
+  {
+    concept: 'Acids, Bases & Salts',
+    prompt: 'A neutralization reaction between an acid and a base produces:',
+    options: ['Only hydrogen gas', 'Salt and water', 'A metal oxide', 'Carbon dioxide only'],
+    correctOptionIndex: 1,
+    explanation: 'Acid + Base → Salt + Water (for example, HCl + NaOH → NaCl + H₂O).',
+  },
+  {
+    concept: 'Carbon Compounds',
+    prompt: 'What is the IUPAC name of CH₃COOH?',
+    options: ['Methanoic acid', 'Ethanoic acid', 'Propanoic acid', 'Ethanol'],
+    correctOptionIndex: 1,
+    explanation: 'CH₃COOH has two carbons and a carboxylic acid group, giving the IUPAC name ethanoic acid.',
+  },
+  {
+    concept: 'Metals & Non-Metals',
+    prompt: 'Which metal reacts violently with cold water, producing hydrogen gas that catches fire?',
+    options: ['Copper', 'Silver', 'Sodium', 'Lead'],
+    correctOptionIndex: 2,
+    explanation: 'Sodium is highly reactive and reacts exothermically with cold water: 2 Na + 2 H₂O → 2 NaOH + H₂.',
+  },
+  {
+    concept: 'Atomic Structure',
+    prompt: 'What is the maximum number of electrons the L-shell (n = 2) can accommodate?',
+    options: ['2', '8', '18', '32'],
+    correctOptionIndex: 1,
+    explanation: 'Using the 2n² rule, for n = 2 the shell holds 2(2²) = 8 electrons.',
+  },
+  {
+    concept: 'Chemical Bonding',
+    prompt: 'How many covalent bonds are formed between the two nitrogen atoms in an N₂ molecule?',
+    options: ['One single bond', 'One double bond', 'One triple bond', 'Four single bonds'],
+    correctOptionIndex: 2,
+    explanation: 'Each nitrogen atom shares three electrons to complete its octet, forming a triple covalent bond (N≡N).',
+  },
+  {
+    concept: 'Periodic Classification',
+    prompt: 'Which element belongs to Group 18 (noble gases)?',
+    options: ['Fluorine', 'Neon', 'Oxygen', 'Calcium'],
+    correctOptionIndex: 1,
+    explanation: 'Neon (atomic number 10) has a full octet (2, 8) and belongs to the noble gases in Group 18.',
+  },
+  {
+    concept: 'Acids, Bases & Salts',
+    prompt: 'Plaster of Paris is prepared by heating which compound carefully at 373 K?',
+    options: ['Limestone', 'Gypsum', 'Washing soda', 'Bleaching powder'],
+    correctOptionIndex: 1,
+    explanation: 'Heating gypsum (CaSO₄·2H₂O) at 373 K yields calcium sulfate hemihydrate (CaSO₄·½H₂O), Plaster of Paris.',
+  },
+  {
+    concept: 'Chemical Reactions',
+    prompt: 'When iron nails are dipped in blue copper sulfate solution, the solution turns pale green because:',
+    options: ['Copper displaces iron', 'Iron displaces copper to form iron(II) sulfate', 'Iron evaporates', 'Water decomposes'],
+    correctOptionIndex: 1,
+    explanation: 'Iron is more reactive than copper: Fe + CuSO₄ → FeSO₄ (pale green) + Cu.',
+  },
+  {
+    concept: 'Stoichiometry',
+    prompt: 'How many moles of CO₂ are present in 88 g of CO₂ (molar mass = 44 g/mol)?',
+    options: ['0.5 mol', '1 mol', '2 mol', '4 mol'],
+    correctOptionIndex: 2,
+    explanation: 'Moles = given mass / molar mass = 88 g / 44 g/mol = 2 mol.',
+  },
+  {
+    concept: 'Carbon Compounds',
+    prompt: 'Which hydrocarbon contains at least one carbon–carbon double bond?',
+    options: ['Propane', 'Ethene', 'Methane', 'Butane'],
+    correctOptionIndex: 1,
+    explanation: 'Ethene (C₂H₄) is an alkene containing a C=C double bond.',
+  },
+  {
+    concept: 'Metals & Non-Metals',
+    prompt: 'Brass is an alloy primarily composed of:',
+    options: ['Copper and tin', 'Copper and zinc', 'Iron and carbon', 'Lead and tin'],
+    correctOptionIndex: 1,
+    explanation: 'Brass is an alloy of copper (Cu) and zinc (Zn); bronze is copper and tin.',
+  },
+  {
+    concept: 'Acids, Bases & Salts',
+    prompt: 'Tooth decay accelerates when the pH inside the mouth falls below approximately:',
+    options: ['8.5', '7.0', '5.5', '10.0'],
+    correctOptionIndex: 2,
+    explanation: 'Tooth enamel (calcium hydroxyapatite) begins corroding when oral pH drops below 5.5.',
+  },
+  {
+    concept: 'Chemical Equations',
+    prompt: 'In the reaction 2 Mg + O₂ → 2 MgO, magnesium is:',
+    options: ['Reduced', 'Oxidized', 'Neutralized', 'Decomposed'],
+    correctOptionIndex: 1,
+    explanation: 'Magnesium gains oxygen (and loses electrons), so magnesium is oxidized.',
+  },
+  {
+    concept: 'Atomic Structure',
+    prompt: 'Isotopes of an element always have the same number of:',
+    options: ['Neutrons', 'Protons', 'Mass number', 'Physical density'],
+    correctOptionIndex: 1,
+    explanation: 'Isotopes share the same atomic number (protons) but differ in neutron count.',
+  },
+  {
+    concept: 'Carbon Compounds',
+    prompt: 'What happens when vegetable oil is treated with hydrogen gas in the presence of a nickel catalyst?',
+    options: ['Saponification', 'Hydrogenation forming saturated fat', 'Combustion', 'Esterification'],
+    correctOptionIndex: 1,
+    explanation: 'Unsaturated vegetable oils add hydrogen across double bonds (hydrogenation) to form saturated fats.',
+  },
+  {
+    concept: 'Periodic Classification',
+    prompt: 'An element has electronic configuration 2, 8, 2. Which group does it belong to?',
+    options: ['Group 1', 'Group 2', 'Group 12', 'Group 14'],
+    correctOptionIndex: 1,
+    explanation: 'With 2 valence electrons in the outermost shell, it is an alkaline earth metal in Group 2 (Magnesium).',
+  },
+  {
+    concept: 'Metals & Non-Metals',
+    prompt: 'Amphoteric oxides such as Al₂O₃ react with:',
+    options: ['Acids only', 'Bases only', 'Both acids and bases', 'Neither acids nor bases'],
+    correctOptionIndex: 2,
+    explanation: 'Amphoteric oxides like Al₂O₃ and ZnO react with both acids and bases to produce salt and water.',
+  },
+  {
+    concept: 'Chemical Bonding',
+    prompt: 'Why do ionic compounds generally have high melting points?',
+    options: ['Weak intermolecular forces', 'Strong electrostatic attraction between oppositely charged ions', 'Presence of free covalent molecules', 'Low molecular mass'],
+    correctOptionIndex: 1,
+    explanation: 'Breaking the 3D crystal lattice held by strong electrostatic forces requires substantial thermal energy.',
+  },
+  {
+    concept: 'Solutions & Mixtures',
+    prompt: 'The scattering of a beam of light by colloidal particles in a suspension or colloid is known as:',
+    options: ['Brownian motion', 'Tyndall effect', 'Osmosis', 'Sublimation'],
+    correctOptionIndex: 1,
+    explanation: 'The Tyndall effect occurs when colloidal particles scatter visible light along the beam path.',
+  },
+];
+
+export const chemistryQuizQuestions: QuestionItem[] = quizChemistryRaw.map((q, idx) => ({
+  id: `chem-quiz-${idx + 1}`,
+  assessmentId: 'quiz-chemistry',
+  subject: 'Chemistry',
+  ...q,
+  orderIndex: idx + 1,
+}));
+
+export const chemistryPracticeQuestions: QuestionItem[] = practiceChemistryRaw.map((q, idx) => ({
+  id: `chem-practice-${idx + 1}`,
+  assessmentId: 'practice-chemistry',
+  subject: 'Chemistry',
+  ...q,
+  orderIndex: idx + 1,
+}));

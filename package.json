@@ -1,0 +1,15 @@
+{
+  "name": "edupulse-ai-engagement-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI-Powered Student Engagement & Retention Platform MVP",
+  "scripts": {
+    "dev": "concurrently -n SERVER,CLIENT -c magenta,cyan \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "build": "npm --prefix server run build && npm --prefix client run build",
+    "test": "npm --prefix server test",
+    "seed": "npm --prefix server run seed"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

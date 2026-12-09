@@ -1,0 +1,311 @@
+import type { QuestionItem } from '../types/domain.js';
+
+type RawQ = {
+  concept: string;
+  prompt: string;
+  options: [string, string, string, string];
+  correctOptionIndex: number;
+  explanation: string;
+};
+
+const quizMathematicsRaw: RawQ[] = [
+  {
+    concept: 'Quadratic Equations',
+    prompt: 'What are the roots of the quadratic equation x² − 5x + 6 = 0?',
+    options: ['x = -2, -3', 'x = 2, 3', 'x = 1, 6', 'x = -1, 6'],
+    correctOptionIndex: 1,
+    explanation: 'Factoring gives (x − 2)(x − 3) = 0, so x = 2 or x = 3.',
+  },
+  {
+    concept: 'Quadratic Equations',
+    prompt: 'For ax² + bx + c = 0 to have two equal real roots, the discriminant b² − 4ac must be:',
+    options: ['Greater than 0', 'Equal to 0', 'Less than 0', 'Equal to 1'],
+    correctOptionIndex: 1,
+    explanation: 'When b² − 4ac = 0, the quadratic formula yields a single repeated root x = -b / (2a).',
+  },
+  {
+    concept: 'Arithmetic Progressions',
+    prompt: 'Find the 10th term of the arithmetic progression 3, 7, 11, 15, ...',
+    options: ['35', '39', '43', '40'],
+    correctOptionIndex: 1,
+    explanation: 'aₙ = a + (n − 1)d = 3 + (10 − 1)(4) = 3 + 36 = 39.',
+  },
+  {
+    concept: 'Trigonometry',
+    prompt: 'What is the exact value of sin² 30° + cos² 30°?',
+    options: ['0', '0.5', '1', '2'],
+    correctOptionIndex: 2,
+    explanation: 'By the Pythagorean trigonometric identity, sin² θ + cos² θ = 1 for every angle θ.',
+  },
+  {
+    concept: 'Trigonometry',
+    prompt: 'If tan θ = 1 (for 0° < θ < 90°), what is the value of θ?',
+    options: ['30°', '45°', '60°', '90°'],
+    correctOptionIndex: 1,
+    explanation: 'At 45°, sin 45° = cos 45°, so tan 45° = 1.',
+  },
+  {
+    concept: 'Coordinate Geometry',
+    prompt: 'What is the distance between the points A(1, 2) and B(4, 6)?',
+    options: ['3', '4', '5', '7'],
+    correctOptionIndex: 2,
+    explanation: 'd = √((4 − 1)² + (6 − 2)²) = √(9 + 16) = √25 = 5.',
+  },
+  {
+    concept: 'Coordinate Geometry',
+    prompt: 'What is the midpoint of the segment joining (-2, 5) and (6, -1)?',
+    options: ['(2, 2)', '(4, 4)', '(2, 3)', '(3, 2)'],
+    correctOptionIndex: 0,
+    explanation: 'Midpoint = ((-2 + 6)/2, (5 + (-1))/2) = (2, 2).',
+  },
+  {
+    concept: 'Linear Equations',
+    prompt: 'Solve the pair of linear equations: x + y = 10 and x − y = 4.',
+    options: ['x = 6, y = 4', 'x = 7, y = 3', 'x = 8, y = 2', 'x = 5, y = 5'],
+    correctOptionIndex: 1,
+    explanation: 'Adding the equations gives 2x = 14 → x = 7, and substituting back gives y = 3.',
+  },
+  {
+    concept: 'Polynomials',
+    prompt: 'If α and β are the zeroes of p(x) = 2x² − 8x + 6, what is α + β?',
+    options: ['-4', '3', '4', '8'],
+    correctOptionIndex: 2,
+    explanation: 'Sum of zeroes α + β = -b / a = -(-8) / 2 = 4.',
+  },
+  {
+    concept: 'Triangles & Similarity',
+    prompt: 'Two triangles are similar with sides in the ratio 2 : 3. What is the ratio of their areas?',
+    options: ['2 : 3', '4 : 9', '8 : 27', '3 : 2'],
+    correctOptionIndex: 1,
+    explanation: 'The ratio of areas of two similar triangles equals the square of the ratio of corresponding sides: 2² : 3² = 4 : 9.',
+  },
+  {
+    concept: 'Circles & Tangents',
+    prompt: 'A tangent to a circle makes what angle with the radius drawn to the point of contact?',
+    options: ['45°', '60°', '90°', '180°'],
+    correctOptionIndex: 2,
+    explanation: 'A tangent at any point on a circle is perpendicular (90°) to the radius through that point.',
+  },
+  {
+    concept: 'Probability',
+    prompt: 'A fair six-sided die is rolled once. What is the probability of getting a prime number?',
+    options: ['1/6', '1/3', '1/2', '2/3'],
+    correctOptionIndex: 2,
+    explanation: 'Prime numbers on a die are {2, 3, 5}, which is 3 out of 6 outcomes = 3/6 = 1/2.',
+  },
+  {
+    concept: 'Statistics',
+    prompt: 'What is the median of the data set: 12, 5, 19, 8, 15?',
+    options: ['8', '12', '15', '11.8'],
+    correctOptionIndex: 1,
+    explanation: 'Ordered data: 5, 8, 12, 15, 19. The middle (3rd) value is 12.',
+  },
+  {
+    concept: 'Surface Area & Volume',
+    prompt: 'A cylinder has radius 7 cm and height 10 cm (use π ≈ 22/7). What is its volume?',
+    options: ['440 cm³', '770 cm³', '1,540 cm³', '3,080 cm³'],
+    correctOptionIndex: 2,
+    explanation: 'Volume = π r² h = (22/7) × 7 × 7 × 10 = 1,540 cm³.',
+  },
+  {
+    concept: 'Real Numbers',
+    prompt: 'What is the HCF (greatest common divisor) of 36 and 84?',
+    options: ['6', '12', '18', '24'],
+    correctOptionIndex: 1,
+    explanation: '36 = 2² × 3² and 84 = 2² × 3 × 7; the common prime factors give 2² × 3 = 12.',
+  },
+  {
+    concept: 'Arithmetic Progressions',
+    prompt: 'What is the sum of the first 10 positive integers (1 + 2 + ... + 10)?',
+    options: ['45', '50', '55', '60'],
+    correctOptionIndex: 2,
+    explanation: 'Sₙ = n(n + 1)/2 = 10 × 11 / 2 = 55.',
+  },
+  {
+    concept: 'Trigonometry',
+    prompt: 'In a right triangle, sin A = 3/5. What is cos A (for acute angle A)?',
+    options: ['3/4', '4/5', '5/4', '2/5'],
+    correctOptionIndex: 1,
+    explanation: 'Using cos A = √(1 − sin² A) = √(1 − 9/25) = √(16/25) = 4/5.',
+  },
+  {
+    concept: 'Linear Equations',
+    prompt: 'For what value of k do the lines 2x + 3y = 5 and 4x + ky = 10 have infinitely many solutions?',
+    options: ['k = 3', 'k = 4', 'k = 6', 'k = 9'],
+    correctOptionIndex: 2,
+    explanation: 'Coincident lines require a₁/a₂ = b₁/b₂ = c₁/c₂: 2/4 = 3/k = 5/10 → k = 6.',
+  },
+  {
+    concept: 'Circles & Sectors',
+    prompt: 'What is the area of a quadrant (90° sector) of a circle of radius 14 cm (π ≈ 22/7)?',
+    options: ['77 cm²', '154 cm²', '308 cm²', '616 cm²'],
+    correctOptionIndex: 1,
+    explanation: 'Area = ¼ π r² = ¼ × (22/7) × 14 × 14 = 154 cm².',
+  },
+  {
+    concept: 'Probability',
+    prompt: 'If the probability of an event E occurring is 0.38, what is the probability of "not E"?',
+    options: ['0.38', '0.52', '0.62', '1.38'],
+    correctOptionIndex: 2,
+    explanation: 'P(not E) = 1 − P(E) = 1 − 0.38 = 0.62.',
+  },
+];
+
+const practiceMathematicsRaw: RawQ[] = [
+  {
+    concept: 'Quadratic Equations',
+    prompt: 'Solve for x: x² − 9 = 0.',
+    options: ['x = 3 only', 'x = -3 only', 'x = 3 or x = -3', 'x = 9'],
+    correctOptionIndex: 2,
+    explanation: 'x² = 9 implies x = ±3.',
+  },
+  {
+    concept: 'Arithmetic Progressions',
+    prompt: 'In an AP, the first term is 5 and the common difference is -2. What is the 6th term?',
+    options: ['-5', '-3', '5', '15'],
+    correctOptionIndex: 0,
+    explanation: 'a₆ = 5 + (6 − 1)(-2) = 5 − 10 = -5.',
+  },
+  {
+    concept: 'Coordinate Geometry',
+    prompt: 'Which quadrant contains the point (-4, 7)?',
+    options: ['Quadrant I', 'Quadrant II', 'Quadrant III', 'Quadrant IV'],
+    correctOptionIndex: 1,
+    explanation: 'Negative x and positive y place (-4, 7) in Quadrant II.',
+  },
+  {
+    concept: 'Trigonometry',
+    prompt: 'What is the value of cos 60° + sin 30°?',
+    options: ['0.5', '1', '√3', '2'],
+    correctOptionIndex: 1,
+    explanation: 'cos 60° = 0.5 and sin 30° = 0.5, so their sum is 1.',
+  },
+  {
+    concept: 'Polynomials',
+    prompt: 'What is the degree of the polynomial 4x³ − 7x² + 2x − 9?',
+    options: ['1', '2', '3', '4'],
+    correctOptionIndex: 2,
+    explanation: 'The highest power of the variable x with a nonzero coefficient is 3.',
+  },
+  {
+    concept: 'Linear Equations',
+    prompt: 'If 3x + 5 = 20, what is the value of 2x − 1?',
+    options: ['5', '9', '10', '11'],
+    correctOptionIndex: 1,
+    explanation: '3x = 15 → x = 5, so 2(5) − 1 = 9.',
+  },
+  {
+    concept: 'Statistics',
+    prompt: 'Find the arithmetic mean of the numbers: 10, 14, 18, 22, 26.',
+    options: ['16', '18', '20', '22'],
+    correctOptionIndex: 1,
+    explanation: 'Sum = 90; Mean = 90 / 5 = 18.',
+  },
+  {
+    concept: 'Statistics',
+    prompt: 'What is the mode of the observations: 4, 7, 2, 7, 9, 4, 7, 1?',
+    options: ['4', '5.1', '7', '9'],
+    correctOptionIndex: 2,
+    explanation: '7 appears three times, more frequently than any other value.',
+  },
+  {
+    concept: 'Surface Area & Volume',
+    prompt: 'Find the total surface area of a cube whose side length is 5 cm.',
+    options: ['25 cm²', '100 cm²', '125 cm²', '150 cm²'],
+    correctOptionIndex: 3,
+    explanation: 'TSA of a cube = 6a² = 6 × 5² = 150 cm².',
+  },
+  {
+    concept: 'Triangles & Similarity',
+    prompt: 'In a right-angled triangle, the two legs are 6 cm and 8 cm. What is the length of the hypotenuse?',
+    options: ['10 cm', '12 cm', '14 cm', '48 cm'],
+    correctOptionIndex: 0,
+    explanation: 'By Pythagoras’ theorem, c = √(6² + 8²) = √(36 + 64) = √100 = 10 cm.',
+  },
+  {
+    concept: 'Real Numbers',
+    prompt: 'If HCF(12, 18) = 6, what is LCM(12, 18)?',
+    options: ['18', '24', '36', '72'],
+    correctOptionIndex: 2,
+    explanation: 'HCF × LCM = a × b → 6 × LCM = 12 × 18 → LCM = 216 / 6 = 36.',
+  },
+  {
+    concept: 'Circles & Tangents',
+    prompt: 'How many tangents can be drawn to a circle from a point lying outside the circle?',
+    options: ['0', '1', '2', 'Infinitely many'],
+    correctOptionIndex: 2,
+    explanation: 'From any external point, exactly two tangents of equal length can be drawn to a circle.',
+  },
+  {
+    concept: 'Trigonometry',
+    prompt: 'A ladder leans against a wall forming a 60° angle with the ground. If its foot is 4 m from the wall, how long is the ladder?',
+    options: ['4 m', '4√3 m', '8 m', '8√3 m'],
+    correctOptionIndex: 2,
+    explanation: 'cos 60° = adjacent / hypotenuse → 1/2 = 4 / L → L = 8 m.',
+  },
+  {
+    concept: 'Probability',
+    prompt: 'Two coins are tossed simultaneously. What is the probability of getting at least one head?',
+    options: ['1/4', '1/2', '3/4', '1'],
+    correctOptionIndex: 2,
+    explanation: 'Sample space {HH, HT, TH, TT}: 3 of 4 outcomes contain at least one head (3/4).',
+  },
+  {
+    concept: 'Quadratic Equations',
+    prompt: 'What is the product of the roots of x² + 7x − 12 = 0?',
+    options: ['-12', '-7', '7', '12'],
+    correctOptionIndex: 0,
+    explanation: 'Product of roots = c / a = -12 / 1 = -12.',
+  },
+  {
+    concept: 'Coordinate Geometry',
+    prompt: 'What is the distance of the point P(3, 4) from the origin (0, 0)?',
+    options: ['1', '5', '7', '25'],
+    correctOptionIndex: 1,
+    explanation: 'Distance from origin = √(3² + 4²) = √25 = 5.',
+  },
+  {
+    concept: 'Surface Area & Volume',
+    prompt: 'What is the volume of a cone with radius 3 cm and height 7 cm (π ≈ 22/7)?',
+    options: ['22 cm³', '66 cm³', '132 cm³', '198 cm³'],
+    correctOptionIndex: 1,
+    explanation: 'Volume = ⅓ π r² h = ⅓ × (22/7) × 9 × 7 = 66 cm³.',
+  },
+  {
+    concept: 'Arithmetic Progressions',
+    prompt: 'Which term of the AP 5, 10, 15, 20, ... is 100?',
+    options: ['15th', '19th', '20th', '25th'],
+    correctOptionIndex: 2,
+    explanation: 'aₙ = 5 + (n − 1)5 = 5n = 100 → n = 20.',
+  },
+  {
+    concept: 'Circles & Sectors',
+    prompt: 'What is the circumference of a circle with diameter 14 cm (π ≈ 22/7)?',
+    options: ['22 cm', '44 cm', '88 cm', '154 cm'],
+    correctOptionIndex: 1,
+    explanation: 'Circumference C = π d = (22/7) × 14 = 44 cm.',
+  },
+  {
+    concept: 'Polynomials',
+    prompt: 'If x = 2 is a zero of p(x) = x² + kx − 10, find the value of k.',
+    options: ['2', '3', '5', '-3'],
+    correctOptionIndex: 1,
+    explanation: 'p(2) = 4 + 2k − 10 = 0 → 2k = 6 → k = 3.',
+  },
+];
+
+export const mathematicsQuizQuestions: QuestionItem[] = quizMathematicsRaw.map((q, idx) => ({
+  id: `math-quiz-${idx + 1}`,
+  assessmentId: 'quiz-mathematics',
+  subject: 'Mathematics',
+  ...q,
+  orderIndex: idx + 1,
+}));
+
+export const mathematicsPracticeQuestions: QuestionItem[] = practiceMathematicsRaw.map((q, idx) => ({
+  id: `math-practice-${idx + 1}`,
+  assessmentId: 'practice-mathematics',
+  subject: 'Mathematics',
+  ...q,
+  orderIndex: idx + 1,
+}));

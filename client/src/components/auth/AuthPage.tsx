@@ -86,22 +86,7 @@ export function AuthPage() {
             </p>
           </div>
 
-          <div className="mt-8 space-y-3 rounded-2xl border border-white/20 bg-white/10 p-4 text-xs backdrop-blur-sm">
-            <p className="font-bold uppercase tracking-wider text-orange-200">
-              Demo Credentials
-            </p>
-            <div className="space-y-1.5 text-purple-50">
-              <p>
-                <span className="font-semibold text-white">Educator (Admin):</span>{' '}
-                <code className="rounded bg-black/25 px-1.5 py-0.5">admin@example.com</code> /{' '}
-                <code className="rounded bg-black/25 px-1.5 py-0.5">admin123</code>
-              </p>
-              <p>
-                <span className="font-semibold text-white">Student:</span> Register any account
-                or sign in with Google / seeded student emails.
-              </p>
-            </div>
-          </div>
+      
         </div>
 
         {/* Right auth form */}

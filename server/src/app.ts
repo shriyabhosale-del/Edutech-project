@@ -11,9 +11,30 @@ import { educatorRouter } from './routes/educator.js';
 export function createApp() {
   const app = express();
 
+  const allowedOrigins = new Set(
+    [
+      ...env.clientUrl.split(',').map((u) => u.trim()),
+      process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : '',
+      process.env.VERCEL_PROJECT_PRODUCTION_URL
+        ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+        : '',
+      'http://localhost:5173',
+    ].filter(Boolean)
+  );
+
   app.use(
     cors({
-      origin: env.clientUrl,
+      origin: (origin, callback) => {
+        if (
+          !origin ||
+          allowedOrigins.has(origin) ||
+          origin.endsWith('.vercel.app')
+        ) {
+          callback(null, true);
+          return;
+        }
+        callback(new Error(`Origin ${origin} not allowed by CORS`));
+      },
       credentials: true,
     })
   );

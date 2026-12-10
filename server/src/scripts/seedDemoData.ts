@@ -198,10 +198,10 @@ async function seed() {
     if (qErr) throw new Error(`Failed seeding questions for ${assessment.id}: ${qErr.message}`);
   }
 
-  console.log('3/5 Ensuring Educator admin account (admin@example.com / admin123)...');
+ console.log('3/5 Ensuring Educator admin account...');
   const educatorId = await ensureAuthUser(
     'admin@example.com',
-    'admin123',
+    process.env.DEMO_ADMIN_PASSWORD!,
     'Dr. Elena Vance',
     'educator'
   );
@@ -212,7 +212,7 @@ async function seed() {
   for (const blueprint of STUDENT_BLUEPRINTS) {
     const studentId = await ensureAuthUser(
       blueprint.email,
-      'student123',
+      process.env.DEMO_STUDENT_PASSWORD!,
       blueprint.name,
       'student'
     );
@@ -301,7 +301,7 @@ async function seed() {
 
   console.log('Seed complete! Demo logins:');
   console.log('  Educator: admin@example.com / admin123');
-  console.log('  Sample Student: tyler.jenkins@student.edu / student123');
+  console.log('  Sample Student: tyler.jenkins@student.edu');
 }
 
 seed().catch((err) => {

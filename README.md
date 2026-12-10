@@ -25,7 +25,7 @@ npm --prefix client install
 npm run seed
 ```
 Running `npm run seed` provisions:
-- Educator account: `admin@example.com` / `admin123`
+- Educator account: `admin@example.com`
 - 6 pre-built 10th-grade assessments (`Quiz Yourself` and `Practice Makes Perfect` for Physics, Chemistry, and Mathematics — 120 MCQs total)
 - 36 mock students across `Engaged`, `At-Risk`, `Struggling`, and `Insufficient Data` categories with realistic historical attempts, notes, and messages
 
